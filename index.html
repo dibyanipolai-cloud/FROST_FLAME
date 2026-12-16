@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10111b">
+<title>FRSOT_FLAME</title>
+<style>
+:root{--bg:#0b0c14;--panel:#141624;--panel2:#1b1e30;--line:#292d43;--text:#f4f5ff;--muted:#9ba1bd;--accent:#8b5cf6;--accent2:#36c9d5;--good:#45d6a0;--danger:#ff6b83}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#252044 0,transparent 32%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;min-height:100vh}
+button,input,textarea{font:inherit}button{cursor:pointer}.app{max-width:1120px;margin:auto;min-height:100vh;padding:22px 18px 96px}
+header{display:flex;align-items:center;justify-content:space-between;gap:15px;margin-bottom:24px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.4px;font-size:20px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:grid;place-items:center;color:white;font-size:22px;box-shadow:0 8px 28px #8b5cf644}.tag{color:var(--muted);font-size:12px}.avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,#8b5cf6,#36c9d5);display:grid;place-items:center;font-weight:800;color:white;flex-shrink:0}
+.layout{display:grid;grid-template-columns:220px 1fr;gap:22px}.sidebar,.panel{background:#141624eF;border:1px solid var(--line);border-radius:20px}.sidebar{padding:12px;height:max-content;position:sticky;top:16px}.navbtn{display:flex;align-items:center;gap:12px;width:100%;border:0;background:transparent;color:var(--muted);padding:13px 14px;border-radius:12px;text-align:left;margin:3px 0}.navbtn:hover,.navbtn.active{background:#28223f;color:white}.navbtn.active{box-shadow:inset 3px 0 var(--accent)}.navicon{width:22px;text-align:center;font-size:18px}
+main{min-width:0}.view{display:none}.view.active{display:block}.heading{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:2px 0 18px}.heading h1{font-size:26px;margin:0}.heading p{color:var(--muted);margin:4px 0 0}.panel{padding:20px;margin-bottom:16px}.hero{padding:28px;background:linear-gradient(120deg,#292044,#172b3b);overflow:hidden}.hero h2{font-size:clamp(25px,4vw,38px);line-height:1.12;margin:0 0 10px}.hero p{color:#d0d4e9;max-width:560px}.gradient{background:linear-gradient(90deg,#c4a7ff,#65e3e9);-webkit-background-clip:text;background-clip:text;color:transparent}
+.btn{border:0;border-radius:11px;padding:10px 15px;background:linear-gradient(100deg,var(--accent),#6955d9);color:white;font-weight:700}.btn.secondary{background:#292d43;color:#e7e9f8;border:1px solid #3b405c}.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--muted)}.btn.small{padding:7px 11px;font-size:13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+.searchbox{display:flex;gap:10px}.field,textarea{width:100%;background:#0e101a;border:1px solid #343950;border-radius:12px;padding:12px 14px;color:var(--text);outline:none}.field:focus,textarea:focus{border-color:var(--accent)}.field::placeholder,textarea::placeholder{color:#777e9b}
+.userrow,.chatrow{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:1px solid var(--line)}.userrow:last-child,.chatrow:last-child{border:0}.userrow .info,.chatrow .info{flex:1;min-width:0}.name{font-weight:750}.handle,.subtle{font-size:13px;color:var(--muted)}.actions{display:flex;gap:8px;align-items:center}.pill{font-size:11px;color:#b9f8e2;background:#174437;padding:4px 8px;border-radius:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.stat{background:#1b1e30;border:1px solid var(--line);border-radius:15px;padding:17px}.stat strong{font-size:25px;display:block}.stat span{color:var(--muted);font-size:13px}
+.post{padding:16px 0;border-bottom:1px solid var(--line)}.post:last-child{border:0}.posttop{display:flex;gap:10px;align-items:center;margin-bottom:10px}.postbody{white-space:pre-wrap;overflow-wrap:anywhere}.posttools{display:flex;gap:15px;margin-top:12px}.textbtn{border:0;background:transparent;color:var(--muted);padding:4px}.textbtn:hover{color:white}
+.chatbox{display:flex;flex-direction:column;height:480px}.chathead{display:flex;align-items:center;gap:10px;padding-bottom:13px;border-bottom:1px solid var(--line)}.messages{flex:1;overflow:auto;padding:14px 2px;display:flex;flex-direction:column;gap:10px}.bubble{max-width:78%;padding:10px 13px;border-radius:15px;background:#252940;align-self:flex-start;overflow-wrap:anywhere}.bubble.mine{background:#5540a0;align-self:flex-end}.sendrow{display:flex;gap:8px;padding-top:12px;border-top:1px solid var(--line)}.sendrow input{flex:1;min-width:0}
+.empty{text-align:center;color:var(--muted);padding:30px 12px}.profiletop{display:flex;align-items:center;gap:16px}.bigavatar{width:76px;height:76px;font-size:25px}.notice{font-size:13px;color:#f4d99a;background:#3a301b;border:1px solid #5b4a27;padding:12px 14px;border-radius:12px;margin-top:14px}.mobile-nav{display:none}
+footer{text-align:center;color:#68708d;font-size:12px;margin:25px 0 0}
+@media(max-width:720px){.app{padding:16px 12px 90px}.layout{display:block}.sidebar{display:none}.heading h1{font-size:23px}.panel{padding:16px}.mobile-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:5;background:#111320f5;border-top:1px solid var(--line);justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));backdrop-filter:blur(14px)}.mobile-nav .navbtn{display:flex;flex-direction:column;gap:2px;padding:6px 4px;margin:0;font-size:10px;text-align:center;align-items:center}.mobile-nav .navicon{font-size:18px}.grid2{grid-template-columns:1fr}.searchbox{flex-direction:column}.actions .btn{padding:8px 10px}.tag{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand"><div class="logo">❄</div><div>FRSOT_FLAME<div class="tag">FIND YOUR PEOPLE · BUILD YOUR CIRCLE</div></div></div>
+  <div class="avatar" id="headerAvatar">Y</div>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sideNav"></aside>
+  <main>
+    <section class="view active" id="home">
+      <div class="panel hero">
+        <h2>One place.<br><span class="gradient">More connections.</span></h2>
+        <p>Find friends, share what is happening, and keep your conversations together.</p>
+        <button class="btn" onclick="showView('find')">Find friends&nbsp; →</button>
+      </div>
+      <div class="heading"><div><h1>Your space</h1><p>Welcome to your FRSOT_FLAME community.</p></div></div>
+      <div class="grid2">
+        <div class="stat"><strong id="friendCount">0</strong><span>Friends added</span></div>
+        <div class="stat"><strong id="postCount">0</strong><span>Community posts</span></div>
+      </div>
+      <div class="panel" style="margin-top:16px"><h3 style="margin-top:0">Quick actions</h3><div class="actions"><button class="btn small" onclick="showView('find')">＋ Find friends</button><button class="btn secondary small" onclick="showView('community')">✎ Create a post</button></div></div>
+      <div class="notice">Prototype mode: this version saves data in this browser only. To connect different people's devices, a shared backend must be added before publishing as a real social network.</div>
+    </section>
+
+    <section class="view" id="find">
+      <div class="heading"><div><h1>Find friends</h1><p>Search people by their name or username.</p></div></div>
+      <div class="panel">
+        <div class="searchbox"><input class="field" id="friendSearch" placeholder="Search name or @username..." oninput="renderPeople()"><button class="btn" onclick="renderPeople()">Search</button></div>
+        <div id="peopleList"></div>
+      </div>
+      <div class="panel"><h3 style="margin-top:0">Invite someone</h3><p class="subtle">Share the project link with a friend. Once a shared backend is connected, invitations can become real friend requests.</p><button class="btn secondary" onclick="copyPageLink()">Copy page link</button></div>
+    </section>
+
+    <section class="view" id="chats">
+      <div class="heading"><div><h1>Messages</h1><p>Your conversations on this device.</p></div></div>
+      <div class="panel" id="chatListPanel"><div id="chatList"></div></div>
+      <div class="panel chatbox" id="chatPanel" style="display:none">
+        <div class="chathead"><button class="btn ghost small" onclick="closeChat()">←</button><div class="avatar" id="chatAvatar">A</div><div><div class="name" id="chatName">Friend</div><div class="subtle">Local demo conversation</div></div></div>
+        <div class="messages" id="messages"></div>
+        <div class="sendrow"><input class="field" id="messageInput" placeholder="Write a message..." onkeydown="if(event.key==='Enter')sendMessage()"><button class="btn" onclick="sendMessage()">Send</button></div>
+      </div>
+    </section>
+
+    <section class="view" id="community">
+      <div class="heading"><div><h1>Community</h1><p>Share updates with your local demo feed.</p></div></div>
+      <div class="panel"><textarea id="postInput" rows="3" placeholder="What's happening?"></textarea><div style="display:flex;justify-content:flex-end;margin-top:10px"><button class="btn" onclick="addPost()">Publish post</button></div></div>
+      <div class="panel"><div id="feed"></div></div>
+    </section>
+
+    <section class="view" id="profile">
+      <div class="heading"><div><h1>Your profile</h1><p>Set how people see you.</p></div></div>
+      <div class="panel">
+        <div class="profiletop"><div class="avatar bigavatar" id="profileAvatar">Y</div><div><div class="name" id="profilePreview">Your name</div><div class="subtle" id="handlePreview">@yourname</div></div></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:20px 0">
+        <label class="subtle">Display name</label><input class="field" id="displayName" maxlength="30" style="margin:6px 0 14px">
+        <label class="subtle">Username (no spaces)</label><input class="field" id="username" maxlength="20" style="margin:6px 0 14px">
+        <button class="btn" onclick="saveProfile()">Save profile</button>
+        <div class="notice">This demo does not ask for or store passwords. Do not use sensitive personal information in a public profile.</div>
+      </div>
+      <div class="panel"><h3 style="margin-top:0">Data controls</h3><p class="subtle">Your prototype data is stored in this browser using local storage.</p><button class="btn ghost" onclick="resetDemo()">Reset demo data</button></div>
+    </section>
+  </main>
+</div>
+<nav class="mobile-nav" id="mobileNav"></nav>
+<footer>FRSOT_FLAME · A community prototype</footer>
+</div>
+<script>
+const samplePeople=[
+ {id:'u1',name:'Aryan',username:'aryan123',bio:'Cricket • Games • Friends'},
+ {id:'u2',name:'Rishikesh',username:'rishi08',bio:'Music and good conversations'},
+ {id:'u3',name:'Ganesh',username:'ganesh_playz',bio:'Gaming • Tech'},
+ {id:'u4',name:'Vidyasagar',username:'vidya_07',bio:'Always learning something new'},
+ {id:'u5',name:'Devanand',username:'dev_anand',bio:'Sports and creativity'},
+ {id:'u6',name:'Mira',username:'mira.art',bio:'Drawing • Books • Art'}
+];
+const navItems=[['home','⌂','Home'],['find','⌕','Find Friends'],['chats','▤','Chats'],['community','◎','Community'],['profile','◉','Profile']];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem('ff_'+k))??d}catch{return d}};
+const put=(k,v)=>localStorage.setItem('ff_'+k,JSON.stringify(v));
+let profile=get('profile',{name:'Your Name',username:'yourname'});
+let friends=get('friends',[]);
+let posts=get('posts',[]);
+let chats=get('chats',{});
+let currentChat=null;
+function initials(s){return (s||'?').trim().split(/\s+/).slice(0,2).map(x=>x[0]).join('').toUpperCase()}
+function navHTML(){return navItems.map(([id,ic,label])=>`<button class="navbtn ${id==='home'?'active':''}" data-view="${id}" onclick="showView('${id}')"><span class="navicon">${ic}</span><span>${label}</span></button>`).join('')}
+document.getElementById('sideNav').innerHTML=navHTML();document.getElementById('mobileNav').innerHTML=navHTML();
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='find')renderPeople();if(id==='chats')renderChats();if(id==='community')renderFeed();if(id==='profile')loadProfile();updateStats();window.scrollTo({top:0,behavior:'smooth'})}
+function updateStats(){document.getElementById('friendCount').textContent=friends.length;document.getElementById('postCount').textContent=posts.length;document.getElementById('headerAvatar').textContent=initials(profile.name)}
+function renderPeople(){const q=(document.getElementById('friendSearch').value||'').toLowerCase().replace('@','').trim();const list=samplePeople.filter(p=>(p.name+' '+p.username+' '+p.bio).toLowerCase().includes(q));document.getElementById('peopleList').innerHTML=list.length?list.map(p=>{const added=friends.includes(p.id);return `<div class="userrow"><div class="avatar">${initials(p.name)}</div><div class="info"><div class="name">${esc(p.name)}</div><div class="handle">@${esc(p.username)} · ${esc(p.bio)}</div></div><div class="actions">${added?'<span class="pill">Friend</span>':`<button class="btn small" onclick="addFriend('${p.id}')">＋ Add</button>`}</div></div>`}).join(''):'<div class="empty">No people found. Try another name.</div>'}
+function addFriend(id){if(!friends.includes(id)){friends.push(id);put('friends',friends);updateStats();renderPeople();renderChats()}}
+function renderChats(){const panel=document.getElementById('chatList');const people=samplePeople.filter(p=>friends.includes(p.id));panel.innerHTML=people.length?people.map(p=>`<button class="chatrow" style="width:100%;background:none;border:0;color:inherit;text-align:left" onclick="openChat('${p.id}')"><div class="avatar">${initials(p.name)}</div><div class="info"><div class="name">${esc(p.name)}</div><div class="subtle">${(chats[p.id]||[]).length?esc(chats[p.id].slice(-1)[0].text):'Start a conversation'}</div></div><span class="subtle">›</span></button>`).join(''):'<div class="empty">No chats yet.<br>Go to Find Friends and add someone first.</div>'}
+function openChat(id){currentChat=id;const p=samplePeople.find(x=>x.id===id);document.getElementById('chatListPanel').style.display='none';document.getElementById('chatPanel').style.display='flex';document.getElementById('chatName').textContent=p.name;document.getElementById('chatAvatar').textContent=initials(p.name);renderMessages()}
+function closeChat(){currentChat=null;document.getElementById('chatListPanel').style.display='block';document.getElementById('chatPanel').style.display='none';renderChats()}
+function renderMessages(){const arr=chats[currentChat]||[];document.getElementById('messages').innerHTML=arr.length?arr.map(m=>`<div class="bubble ${m.mine?'mine':''}">${esc(m.text)}</div>`).join(''):'<div class="empty">Say hello and start the conversation.</div>';document.getElementById('messages').scrollTop=999999}
+function sendMessage(){const input=document.getElementById('messageInput'),text=input.value.trim();if(!text||!currentChat)return;(chats[currentChat]??=[]).push({text,mine:true});put('chats',chats);input.value='';renderMessages();renderChats()}
+function addPost(){const input=document.getElementById('postInput'),text=input.value.trim();if(!text)return;posts.unshift({text,by:profile.name,at:new Date().toLocaleString()});put('posts',posts);input.value='';renderFeed();updateStats()}
+function renderFeed(){document.getElementById('feed').innerHTML=posts.length?posts.map((p,i)=>`<div class="post"><div class="posttop"><div class="avatar">${initials(p.by)}</div><div><div class="name">${esc(p.by)}</div><div class="subtle">${esc(p.at)}</div></div></div><div class="postbody">${esc(p.text)}</div><div class="posttools"><button class="textbtn" onclick="likePost(${i})">♡ Like (${p.likes||0})</button></div></div>`).join(''):'<div class="empty">No posts yet. Be the first to share something!</div>'}
+function likePost(i){posts[i].likes=(posts[i].likes||0)+1;put('posts',posts);renderFeed()}
+function loadProfile(){document.getElementById('displayName').value=profile.name;document.getElementById('username').value=profile.username;document.getElementById('profilePreview').textContent=profile.name;document.getElementById('handlePreview').textContent='@'+profile.username;document.getElementById('profileAvatar').textContent=initials(profile.name)}
+function saveProfile(){const name=document.getElementById('displayName').value.trim(),username=document.getElementById('username').value.trim().replace(/\s/g,'').replace(/^@/,'');if(!name||!username){alert('Please enter a name and username.');return}profile={name,username};put('profile',profile);loadProfile();updateStats();alert('Profile saved on this device.')}
+function copyPageLink(){if(navigator.clipboard?.writeText){navigator.clipboard.writeText(location.href).then(()=>alert('Page link copied!')).catch(()=>alert('Copy the page address from your browser.'))}else alert('Copy the page address from your browser.')}
+function resetDemo(){if(confirm('Clear this browser’s FRSOT_FLAME demo data?')){['profile','friends','posts','chats'].forEach(k=>localStorage.removeItem('ff_'+k));location.reload()}}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+renderPeople();renderChats();renderFeed();loadProfile();updateStats();
+</script>
+</body>
+</html>
